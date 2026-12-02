@@ -11,10 +11,11 @@
         .rep-card { background: #fff; border: 1px solid #d9dfdc; border-radius: 8px; overflow-x: auto; }
         .rep-card table { width: 100%; border-collapse: collapse; }
         .rep-card th { background: #0d756b; color: #fff; text-align: left; padding: 12px 16px; font-weight: 600; }
-        .rep-card td { padding: 12px 16px; border-top: 1px solid #e6ebe9; color: #1f2d2a; }
+        .rep-card td { padding: 12px 16px; border-top: 1px solid #e6ebe9; color: #1f2d2a; vertical-align: middle; }
         .rep-card tbody tr:hover { background: #f3f8f6; }
         .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #e3f6ee; color: #0a5f57; font-size: 13px; }
         .empty { text-align: center; color: #6b7a76; padding: 24px; }
+        .foto { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid #d9dfdc; }
     </style>
 
     <div class="rep-wrap">
@@ -31,6 +32,7 @@
             <table>
                 <thead>
                     <tr>
+                        <th>Foto</th>
                         <th>Participant</th>
                         <th>Course</th>
                         <th>Start Date</th>
@@ -40,13 +42,18 @@
                 <tbody>
                     @forelse ($enrollments as $enrollment)
                         <tr>
+                            <td>
+                                <img class="foto"
+                                     src="{{ $enrollment->participant->photo_url }}"
+                                     alt="Foto {{ $enrollment->participant->name }}">
+                            </td>
                             <td>{{ $enrollment->participant->name }}</td>
                             <td>{{ $enrollment->course->name }}</td>
                             <td>{{ $enrollment->course->start_date?->format('d/m/Y') }}</td>
                             <td><span class="badge">{{ $enrollment->status }}</span></td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="empty">Belum ada enrollment.</td></tr>
+                        <tr><td colspan="5" class="empty">Belum ada enrollment.</td></tr>
                     @endforelse
                 </tbody>
             </table>

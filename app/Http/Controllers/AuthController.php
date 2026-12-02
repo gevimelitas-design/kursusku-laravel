@@ -23,7 +23,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $request->user()->update(['last_login_at' => now()]);
 
-            return redirect()->route('profile.edit');
+            return redirect()->route('dashboard');
         }
 
         return back()

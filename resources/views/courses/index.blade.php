@@ -20,6 +20,16 @@
         .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #e3f6ee; color: #0a5f57; font-size: 13px; }
         .empty { text-align: center; color: #6b7a76; padding: 24px; }
         .page-wrap { margin-top: 16px; }
+
+        .aksi { white-space: nowrap; }
+        .aksi form { display: inline; margin: 0; }
+        .btn-aksi { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 13px; text-decoration: none; background: #fff; cursor: pointer; border: 1px solid; }
+        .btn-detail { color: #0d6efd; border-color: #0d6efd; }
+        .btn-edit { color: #b58100; border-color: #e0a800; }
+        .btn-hapus { color: #dc3545; border-color: #dc3545; }
+        .btn-detail:hover { background: #0d6efd; color: #fff; }
+        .btn-edit:hover { background: #e0a800; color: #fff; }
+        .btn-hapus:hover { background: #dc3545; color: #fff; }
     </style>
 
     <div class="rep-wrap">
@@ -61,6 +71,7 @@
                         <th>Nama Course</th>
                         <th>Start Date</th>
                         <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -70,10 +81,23 @@
                             <td>{{ $course->name }}</td>
                             <td>{{ $course->start_date ? \Illuminate\Support\Carbon::parse($course->start_date)->format('d/m/Y') : '-' }}</td>
                             <td><span class="badge">{{ $course->status }}</span></td>
+                            <td class="aksi">
+                                <a href="{{ route('courses.show', $course) }}" class="btn-aksi btn-detail">Detail</a>
+                                <a href="{{ route('courses.edit', $course) }}" class="btn-aksi btn-edit">Edit</a>
+
+                                @if (auth()->user()->role === 'admin')
+                                    <form action="{{ route('courses.destroy', $course) }}" method="POST"
+                                          onsubmit="return confirm('Hapus course ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-aksi btn-hapus">Hapus</button>
+                                    </form>
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="empty">Tidak ada kursus yang sesuai pencarian/filter.</td>
+                            <td colspan="5" class="empty">Tidak ada kursus yang sesuai pencarian/filter.</td>
                         </tr>
                     @endforelse
                 </tbody>
